@@ -71,6 +71,7 @@ const getEthereumContract = () => {
 
     const checkIfTransactionsExist = async () => {
         try {
+            if (!ethereum) return;
             const transactionContract = getEthereumContract();
             const transactionCount = await transactionContract.getTransactionCount();
 
@@ -128,7 +129,7 @@ const getEthereumContract = () => {
 
             setTransactionCount(transactionCount.toNumber());
             
-            window.reload()
+            window.location.reload();
         } catch (error) {
             console.log(error);
 
